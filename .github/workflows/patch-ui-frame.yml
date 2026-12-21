@@ -1,0 +1,28 @@
+name: patch-ui-frame
+
+# Manual-only legacy helper: its patch patterns target an older generated
+# index.html bundle and do not match every version of the app.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch bundle
+        run: python3 scripts/patch_ui_frame.py
+      - name: Commit if changed
+        run: |
+          if git diff --quiet; then
+            echo "no change"
+            exit 0
+          fi
+          git config user.name "freebuff-bot"
+          git config user.email "freebuff-bot@users.noreply.github.com"
+          git add index.html
+          git commit -m "fix(ui): card price from verified candles; 9:16 portrait frame"
+          git push
