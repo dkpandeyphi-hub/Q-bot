@@ -1,13 +1,9 @@
 name: patch-ui-frame
 
-# Applies scripts/patch_ui_frame.py to index.html and commits the result.
-# Needed because index.html is ~770 KB and cannot be edited through the API.
+# Manual-only legacy helper: its patch patterns target an older generated
+# index.html bundle and do not match every version of the app.
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - "scripts/patch_ui_frame.py"
-      - ".github/workflows/patch-ui-frame.yml"
 
 permissions:
   contents: write

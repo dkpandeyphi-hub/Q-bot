@@ -662,15 +662,16 @@ def test_cursor_is_hour_aligned():
     assert dd._ceil_hour(raw) == datetime.datetime(2021, 12, 17, 21, 0, tzinfo=UTC)
 
 
-def test_worker_defaults_are_eurusd_only():
+def test_worker_defaults_cover_historical_symbols():
     import scripts.dukascopy_worker as worker
 
-    assert dd.INSTRUMENTS == ("EURUSD",)
-    assert worker.parse_list("", dd.INSTRUMENTS) == ["EURUSD"]
+    expected = ("EURUSD", "GBPUSD", "USDJPY")
+    assert dd.INSTRUMENTS == expected
+    assert worker.parse_list("", dd.INSTRUMENTS) == list(expected)
     symbols = worker.parse_list("EURUSD,GBPUSD,USDJPY", dd.INSTRUMENTS)
     timeframes = worker.parse_list("M1,M5,M15,H1", dd.TIMEFRAMES)
-    assert symbols == ["EURUSD"]
-    assert len(symbols) * len(timeframes) == 4
+    assert symbols == list(expected)
+    assert len(symbols) * len(timeframes) == 12
 
 
 def test_retryable_statuses_cover_required_codes():

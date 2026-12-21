@@ -146,7 +146,7 @@ def test_twelvedata_backfill_is_eurusd_only():
         with pytest.raises(ValueError, match="EUR/USD-only"):
             tb._require_eurusd(symbol)
     from scripts.dukascopy_candles import INSTRUMENTS
-    assert INSTRUMENTS == ("EURUSD",)
+    assert INSTRUMENTS == ("EURUSD", "GBPUSD", "USDJPY")
 
 @pytest.mark.asyncio
 async def test_twelvedata_fetch_rejects_non_eurusd_before_network():
